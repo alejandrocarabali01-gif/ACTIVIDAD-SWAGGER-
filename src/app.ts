@@ -4,6 +4,10 @@ import express from "express";
 import swaggerUi from "swagger-ui-express";
 import swaggerDocument from "./swagger/swagger.config";
 import taskRoutes from "./tasks/task.routes";
+// --- ¡Nuevas importaciones! ---
+import projectRoutes from "./projects/projects.routes";
+import personRoutes from "./people/people.routers";
+// -----------------------------
 
 const app = express();
 
@@ -13,8 +17,13 @@ app.use(express.json());
 // Ruta de Swagger
 app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(swaggerDocument));
 
-// Rutas de tareas
+// Rutas de tareas (Existente)
 app.use("/tasks", taskRoutes);
+
+// --- ¡Nuevas rutas integradas! ---
+app.use("/projects", projectRoutes);
+app.use("/people", personRoutes);
+// ---------------------------------
 
 // Ruta simple para verificar que el servidor responde
 app.get("/", (req, res) => {
